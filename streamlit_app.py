@@ -1331,7 +1331,7 @@ def naive_bayes():
     In this project, the six categorical variables from the survey were converted into 18 binary features using one-hot encoding. 
     Both approaches may be used in conjunction with such data representation, but they calculate the probability of features in different ways.
     """)
-        st.subheader("Visualizing Naïve Bayes")
+    st.subheader("Visualizing Naïve Bayes")
 
     st.graphviz_chart("""
     digraph {
