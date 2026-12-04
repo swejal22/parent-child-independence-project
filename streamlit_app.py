@@ -1176,7 +1176,16 @@ def naive_bayes():
     probabilities estimated from training sets to categorize new instances. This algorithm is applied in many fields 
     including but not limited to email spam filtering and sentiment analysis.
     """)
+    st.subheader("Bayes' Theorem")
 
+    st.latex(r"P(C|X)=\frac{P(X|C)P(C)}{P(X)}")
+
+    st.markdown("""
+    - **P(C):** Prior probability of the class.
+    - **P(X|C):** Likelihood of the observed features given the class.
+    - **P(X):** Probability of observing the features.
+    - **P(C|X):** Posterior probability of the class.
+    """)
     st.subheader("Multinomial Naïve Bayes")
     st.markdown("""
     The Multinomial Naïve Bayes algorithm is a form of Naïve Bayes that is built for nonnegative feature data, 
@@ -1185,7 +1194,98 @@ def naive_bayes():
     The algorithm has been found to be useful in classification of documents, e-mails among others. 
     Even though it is best suited for count data, it may also be used on some nonnegative numerical features.
     """)
+    st.subheader("How Multinomial Naïve Bayes is Trained")
 
+    st.latex(r"P(C_k)=\frac{N_k}{N}")
+
+    st.latex(r"N_{kj}=\sum_{i:y_i=C_k}x_{ij}")
+
+    st.latex(
+        r"\hat{y}=\arg\max_k "
+        r"P(C_k)\prod_{j=1}^{d}P(f_j|C_k)^{x_j}"
+    )
+
+    st.markdown("""
+    The Multinomial Naïve Bayes method first computes the prior
+    probability of every class depending on the frequency of the
+    class in the training data set. Next, it computes the total
+    number of occurrences of each feature in every class.
+
+    When making a prediction, the class probability and the
+    conditional probabilities of the observed features are combined
+    and each class is assigned a prediction score. The class
+    with the maximum score is chosen as the prediction.
+    """)
+    
+    st.subheader("Laplace Smoothing")
+
+    st.latex(
+        r"P(f_j|C_k)=\frac{N_{kj}+\alpha}"
+        r"{\sum_{i=1}^{d}N_{ki}+\alpha d}"
+    )
+
+    st.markdown("""
+    The Laplace smoothing technique is applied to tackle the issue of zero probability in the Naïve Bayes algorithm. 
+    Whenever any feature is not observed in any particular class during the training period, its probability becomes zero. 
+    Consequently, it causes the overall prediction score of that class to become zero.
+    In Laplace smoothing, one is added to the count of all features while the denominator is adjusted by adding the total number of features.
+    """)
+    st.subheader("Numerical Example of Multinomial Naïve Bayes")
+
+    st.caption("Illustrative example using hypothetical training data.")
+
+    st.table({
+        "Training Information": [
+            "Number of observations",
+            "Feature 1 count",
+            "Feature 2 count",
+            "Feature 3 count",
+            "Total feature counts"
+        ],
+        "Class A": [6, 5, 4, 1, 10],
+        "Class B": [4, 1, 0, 5, 6]
+    })
+
+    st.markdown("**Step 1: Calculate class priors**")
+
+    st.latex(r"P(A)=\frac{6}{10}=0.6")
+    st.latex(r"P(B)=\frac{4}{10}=0.4")
+
+    st.markdown("**Step 2: Apply Laplace smoothing**")
+
+    st.table({
+        "Feature": ["Feature 1", "Feature 2", "Feature 3"],
+        "Class A": ["6/13", "5/13", "2/13"],
+        "Class B": ["2/9", "1/9", "6/9"]
+    })
+
+    st.markdown("**Step 3: Calculate prediction scores**")
+
+    st.latex(r"X=(1,1,0)")
+
+    st.latex(
+        r"S_A=0.6\times\frac{6}{13}"
+        r"\times\frac{5}{13}=0.10651"
+    )
+
+    st.latex(
+        r"S_B=0.4\times\frac{2}{9}"
+        r"\times\frac{1}{9}=0.00988"
+    )
+
+    st.markdown("**Step 4: Select the predicted class**")
+
+    st.success("Predicted class: Class A")
+
+    st.markdown("""
+    Class A is chosen since its prediction probability is 0.10651,
+    which is greater than that of Class B, which is 0.00988.
+    If Laplace smoothing is not applied, the probability of
+    Feature 2 belonging to Class B will be equal to zero;
+    therefore, the whole prediction score for Class B
+    will also become zero. This example illustrates how 
+    Multinomial Naïve Bayes works.
+    """)
     st.subheader("Bernoulli Naïve Bayes")
     st.markdown("""
     The next variant of the Naïve Bayes algorithm is Bernoulli Naïve Bayes, which utilizes binary features that are typically 
@@ -1194,7 +1294,78 @@ def naive_bayes():
     may be whether the person receives such help or not, either yes or no (1 or 0). Bernoulli Naïve Bayes can then make use of 
     this information for classification purposes.
     """)
+    st.subheader("Multinomial vs. Bernoulli Naïve Bayes")
 
+    st.table({
+        "Characteristic": [
+            "Input data",
+            "Feature values",
+            "Feature frequency",
+            "Absent features",
+            "Common applications"
+        ],
+        "Multinomial": [
+            "Nonnegative features",
+            "Counts",
+            "Considered",
+            "No direct likelihood contribution",
+            "Document classification"
+        ],
+        "Bernoulli": [
+            "Binary features",
+            "0 or 1",
+            "Presence or absence",
+            "Explicitly considered",
+            "Binary survey responses"
+        ]
+    })
+
+    st.latex(
+        r"P(X|C_k)=\prod_{j=1}^{d}"
+        r"p_{kj}^{x_j}(1-p_{kj})^{1-x_j}"
+    )
+
+    st.markdown("""
+    In contrast to the Multinomial Naïve Bayes algorithm, which takes the number of occurrences of features into account, 
+    the Bernoulli Naïve Bayes algorithm considers the presence and the absence of features.
+    In this project, the six categorical variables from the survey were converted into 18 binary features using one-hot encoding. 
+    Both approaches may be used in conjunction with such data representation, but they calculate the probability of features in different ways.
+    """)
+        st.subheader("Visualizing Naïve Bayes")
+
+    st.graphviz_chart("""
+    digraph {
+        rankdir=TB;
+        node [shape=box, style="rounded,filled",
+              fillcolor="#E8F0FE", fontcolor="#243447"];
+
+        "Labeled Training Data" -> "Class Priors";
+        "Labeled Training Data" -> "Feature Counts";
+        "Feature Counts" -> "Laplace Smoothing";
+        "Class Priors" -> "Calculate Class Scores";
+        "Laplace Smoothing" -> "Calculate Class Scores";
+        "New Observation" -> "Calculate Class Scores";
+        "Calculate Class Scores" -> "Predicted Class";
+    }
+    """)
+
+    st.caption("Figure 1: Multinomial Naïve Bayes training and prediction process.")
+
+    st.graphviz_chart("""
+    digraph {
+        rankdir=TB;
+        node [shape=box, style="rounded,filled",
+              fillcolor="#E8F0FE", fontcolor="#243447"];
+
+        "Original Feature Counts: [4, 2, 0]" -> "Multinomial NB";
+        "Original Feature Counts: [4, 2, 0]" -> "Bernoulli NB";
+
+        "Multinomial NB" -> "Retains Counts: [4, 2, 0]";
+        "Bernoulli NB" -> "Binary Values: [1, 1, 0]";
+    }
+    """)
+
+    st.caption("Figure 2: Comparison of Multinomial and Bernoulli feature representations.")
     st.subheader("Application to Our Research")
     st.markdown("""
    Here, one might choose to employ Naïve Bayes in the investigation of patterns related to independence in young adults in America. 
