@@ -213,7 +213,7 @@ def introduction():
     not as one event, but as something individual.
     """)
 
-        st.header("Research Questions and Findings")
+    st.header("Research Questions and Findings")
 
     st.markdown("""
     The following ten research questions guided the
