@@ -172,47 +172,248 @@ def introduction():
     independence means in the United States today.
     """)
 
-    st.markdown(""" 
-    Following the identification of trends in parent-young adult relationships using clustering analysis and PCA, 
-    this research work proceeds towards supervised machine learning techniques. The following stage in this process 
-    will involve the application of Naïve Bayes and Decision Trees analysis for investigating the features that could 
-    be correlated with higher levels of independence among young adults. These tools will allow for an investigation of 
-    the association between financial independence, cohabitation status, and parents’ participation and the different 
-    levels of independence.
-    """)
     st.markdown("""
-    To further analyze the connection between parents' engagement
-    and independence of their young adults in the USA, this project
-    will employ such machine learning approaches as linear
-    regression, logistic regression, and AdaBoost. Linear regression
-    will assist in analyzing the association between various
-    economic, demographic, and familial characteristics and
-    quantitative measures of independence, whereas logistic
-    regression will predict the probability of young adults' financial
-    independence. Also, AdaBoost algorithm involves training of many
-    weak learners on those observations misclassified by previous
-    algorithms. Using this approach alongside already implemented
-    Naïve Bayes and Decision Tree models, we can find interesting
-    patterns, assess their predictive ability, and better understand.
+    Financial autonomy is a key factor in adult life;
+    however, it does not always entail total detachment from
+    one's relatives. Young people may work, pay their bills,
+    and make decisions on their own and still rely on their
+    parents for some kind of emotional or practical help.
+    Opportunities for steady jobs and low-cost housing may
+    affect how quickly young people will achieve financial
+    autonomy. In addition, educational costs and problems that
+    arise unexpectedly may result in increased reliance on
+    family help. Relying on parents' assistance is not to be
+    perceived automatically as irresponsibility. Rather, it can
+    serve as a source of stability at some crucial stages of
+    one's life. Looking into employment, housing, family
+    support, and personal factors may lead to a better
+    understanding of financial autonomy. It is especially
+    relevant when discussing the issues facing young
+    Americans.
     """)
 
-    st.header("Questions Guiding the Study")
+    st.markdown("""
+    This research analyzes the connection between family
+    ties and the degree of independence among young adults
+    in the United States. Survey data collected by the Pew
+    Research Center give insights on communication, emotional
+    and financial support, work and place of residence.
+    Additional information from the U.S. Census Bureau gives
+    an idea about the geographic variations in residence.
+    The research aims to discover if some specific family
+    and economic situations are connected with various degrees
+    of financial independence. Different experiences within
+    certain demographic groups are also considered.
 
-    questions = [
-        "How is communication frequency related to young adults’ ratings of their relationships with their parents?",
-        "Do young adults who receive greater emotional support feel more prepared for independence?",
-        "How do relationship ratings differ between young adults who live with parents and those who do not?",
-        "How is financial independence associated with current living arrangements?",
-        "Do patterns of parental communication differ between adults ages 18–29 and adults ages 30–34?",
-        "How do experiences of parental support vary across gender groups?",
-        "Does education level relate to financial independence or living arrangements?",
-        "How do relationship quality and the ability to be one’s true self with a parent relate?",
-        "How do living arrangements for young adults vary across U.S. states and regions?",
-        "Which combination of communication, emotional support, financial circumstances, and demographics is most strongly associated with independence?"
-    ]
+    The main goal of this research is to understand better
+    the situation that takes place during the period of
+    entering adulthood. The results may serve as a basis
+    for more fruitful discussions of young adults, parents,
+    educators and communities. Independence should be viewed
+    not as one event, but as something individual.
+    """)
 
-    for number, question in enumerate(questions, start=1):
-        st.markdown(f"{number}. {question}")
+        st.header("Research Questions and Findings")
+
+    st.markdown("""
+    The following ten research questions guided the
+    investigation of parent–child relationships and
+    young adult independence.
+
+    The answers are based on the survey observations,
+    Census data, and predictive analyses conducted
+    throughout this project. Survey percentages are
+    unweighted and exclude missing or inapplicable
+    responses for each comparison.
+    """)
+
+    st.subheader(
+        "1. How is communication frequency related to young "
+        "adults' ratings of their relationships with their parents?"
+    )
+
+    st.markdown("""
+    The young people who used text messaging more
+often had more positive relationships with their parents.
+Those who texted their parents every day claimed that
+their relationship was either excellent or very good, which
+was the case with 77.4% of respondents. For those who
+texted their parents a few times a week, the figure was
+64.4%, and for those who texted a few times a month,
+the figure was 46.7%.
+    """)
+
+    st.subheader(
+        "2. Do young adults who receive greater emotional "
+        "support feel more prepared for independence?"
+    )
+
+    st.markdown("""
+    Emotional dependence on parents was linked positively
+    with readiness for independent living. Of the
+    respondents who were highly emotionally dependent
+    on their parents, 87.5% were highly or moderately
+    prepared for independent living. However, 44.0% of
+    those who had no emotional dependence on their
+    parents said that they were highly or moderately
+    ready for independent living.
+    """)
+
+    st.subheader(
+        "3. How do relationship ratings differ between young "
+        "adults who live with parents and those who do not?"
+    )
+
+    st.markdown("""
+    Similarity in relationship ratings was very noticeable
+    regardless of the type of housing arrangement. Some 60.0%
+    of the participants who were residing away from
+    their parents had excellent or very good relationships,
+    whereas the same could be said for 59.4% of those
+    residing with both parents and 59.1% of those in the
+    third group of housing arrangements.
+    """)
+
+    st.subheader(
+        "4. How is financial independence associated "
+        "with current living arrangements?"
+    )
+
+    st.markdown("""
+    The place of living was highly correlated with 
+financial independence. Around 89.7% of people
+not living with their parents indicated that they were 
+financially independent, while only 31.5% of those 
+living with both parents were financially independent.
+
+The place of living turned out to be the main 
+predictor in both Gradient Boosting and XGBoost
+models. Nevertheless, this connection does not show
+what is the cause and what is the effect here.
+    """)
+
+    st.subheader(
+        "5. Do patterns of parental communication differ "
+        "between adults ages 18–29 and adults ages 30–34?"
+    )
+
+    st.markdown("""
+    Variances in frequent text communication by the
+    two generations were quite small. About
+    67.0% of applicable respondents in the 18-29
+    years age group texted their parents on a daily
+    basis or several times weekly while for those in
+    the 30-34 age group it was 64.1%.
+
+    This implies that frequent parent-child
+    communication is practiced by both generations.
+    """)
+
+    st.subheader(
+        "6. How do experiences of parental support "
+        "vary across gender groups?"
+    )
+
+    st.markdown("""
+    About 38.7% of women and 28.2% of men
+    reported that they relied emotionally on their
+    parents to a great extent or moderately. In the case
+    of non-binary individuals, the number of those who
+    had relevant responses was 20.8%. Nevertheless, only
+    24 non-binary participants provided valid responses.
+    Thus, results should be taken into consideration carefully.
+    """)
+
+    st.subheader(
+        "7. Does education level relate to financial "
+        "independence or living arrangements?"
+    )
+
+    st.markdown("""
+    Increased levels of education were found to be linked to
+    more perceived financial independence. About 84.5%
+    of college graduates or people with advanced
+    educational background were financially independent.
+    On the other hand, people who had some college
+    education had a percentage of 65.5%, while those
+    with high school education or below had 64.4%.
+
+    Education might have something to do with employment
+    and financial situation. Nonetheless, there is no
+    definite causation from these data.
+    """)
+
+    st.subheader(
+        "8. How do relationship quality and the ability "
+        "to be one's true self with a parent relate?"
+    )
+
+    st.markdown("""
+    People who felt at ease being themselves in front of their parents
+generally experienced better relationships. About 84.7% of people who were able
+to be themselves at all times had excellent or very good relationships,
+compared to 26.3% of people who could be themselves only sometimes.
+
+The results demonstrate the connection between authenticity, emotional comfort,
+and relationship quality.
+    """)
+
+    st.subheader(
+        "9. How do living arrangements for young adults "
+        "vary across U.S. states and regions?"
+    )
+
+    st.markdown("""
+    The 2024 American Community Survey data illustrated
+    a lot of geographic variability in young adult
+    living situations. Out of adults aged 18-34,
+    about 28.01% were living alone in the District
+    of Columbia, while 18.36% were living alone
+    in North Dakota, 6.36% in Idaho, and 5.98%
+    in Utah.
+
+    Geographic variability might indicate housing
+    market conditions, job prospects, and other factors.
+    Living alone does not necessarily mean economic
+    independence, though.
+    """)
+
+    st.subheader(
+        "10. Which combination of communication, emotional "
+        "support, financial circumstances, and demographics "
+        "is most strongly associated with independence?"
+    )
+
+    st.markdown("""
+    Among the six predictors used in Gradient Boosting
+    and XGBoost, housing situation, parents' financial
+    support, and employment formed the three strongest
+    predictors of financial independence.
+
+    Overall, these three predictors accounted for
+    approximately 97.20% of the XGBoost's gain-based
+    feature importance. XGBoost and AdaBoost were the
+    most accurate testing models that achieved 87.16%
+    accuracy in the comparison of the six supervised
+    learning models.
+
+    Satisfaction with communication, parents'
+    participation, and age played lesser roles of
+    importance within the XGBoost model. Emotional
+    dependence was studied independently and was not
+    considered a predictor within the model.
+
+    This research shows that practical and economic
+    factors are especially valuable in prediction of
+    financial independence, whereas emotions play
+    their role in the experience of adulthood.
+    """)
+
+    st.info(
+        "These findings describe associations within the "
+        "available datasets and should not be interpreted "
+        "as evidence of causal relationships."
+    )
 
 
 def data_prep_eda():
@@ -4425,19 +4626,183 @@ rebuilt with the binary dependent variable for comparison purposes.
     - [Complete Python implementation](https://github.com/swejal22/parent-child-independence-project/blob/main/10_XGBoost_Analysis.ipynb)
     """)
 def conclusions():
+
     st.title("Conclusions")
-    st.markdown(
-        """
-        <div class="future-section">
-            <h3>Final conclusions will be added in Module 5</h3>
-            <p>
-            This section will present the project’s main findings in
-            accessible, non-technical language.
-            </p>
-        </div>
-        """,
-        unsafe_allow_html=True
+
+    st.subheader(
+        "Understanding Family Relationships and "
+        "Young Adult Independence in the United States"
     )
+
+    st.header("Independence as a Gradual Transition")
+
+    st.markdown("""
+    From this research, the findings show that independence
+    is not a singular step at which every young adult attains.
+    This is because independence is not a single step but a
+    gradual one depending on several factors including
+    personal, economic, social, and familial factors.
+    Some young adults can attain independence in some
+    spheres of their lives yet continue to depend on their
+    parents in other aspects of their lives. There are those
+    who have independence in managing their personal
+    finances but still remain emotionally attached to their
+    families. There are also those young adults who can still
+    live with their parents and at the same time pursue
+    their educational or economic goals. Out of the 1,478
+    observations made during the final classification of data,
+    about 76.05% were financially independent while the
+    other 23.95% had less financial independence.
+    From these findings, it is clear that independence comes
+    along with varied experiences and therefore should not
+    be considered an expectation but a multidimensional
+    experience. Families and societies would greatly benefit
+    from understanding that independence comes in various
+    forms.
+    """)
+
+    st.image(
+        "parent-young-adult-illustration.png",
+        caption="Family connections and personal independence "
+                "can coexist during the transition into adulthood.",
+        use_container_width=True
+    )
+
+    st.header("Living Arrangements and Financial Circumstances")
+
+    st.markdown("""
+    Another significant finding in the research is the relationship
+between type of residence and financial independence.
+About 89.7% of participants who were living separately from
+their parents felt completely or almost fully financially
+independent. In contrast, only 31.5% of participants who were
+living with both parents felt themselves financially
+independent in the same way. Information on parental
+financial support also turned out to be useful regarding
+the difference between independence levels. Employment was
+also one of the factors associated with finances. Being
+employed can bring some resources to young people which
+will help them cope with expenses and choose independent
+housing. However, cohabitation with parents does not mean
+failure of the process of becoming an adult, since shared
+household may facilitate financial situation or educational
+expenses.
+    """)
+
+    st.image(
+        "xgb_feature_importance.png",
+        caption="Living arrangements, parental financial help, "
+                "and employment were the leading predictors "
+                "of financial independence."
+    )
+
+    st.header("Emotional Support and Family Relationships")
+
+    st.markdown("""
+    Another point made by the study is the persistent significance
+    of the emotional bonds between the parents and their
+    adult offspring. In the case of young people who used
+    text messaging to communicate with their parents
+    on a daily basis, about 77.4% of them had excellent
+    or very good relations. Positive evaluations of the
+    relations occurred less frequently among the respondents
+    who used text messaging just a few times per month.
+    Emotional dependence on the parents was also linked
+    to preparation for becoming independent. About 87.5%
+    of the respondents who were emotionally dependent on
+    their parents felt that they were prepared for living
+    independently. Thus, the results of the study show
+    that being dependent emotionally and gaining independence
+    are compatible processes. Positive relations were
+    more often observed among those who felt free to be
+    themselves around their parents. It should be pointed
+    out that there was no difference in the quality of
+    relations among the people living with and those who
+    did not live with their parents.
+    """)
+
+    st.image(
+        "assets/module2/independence_pathways.png",
+        caption="Different social, emotional, and economic "
+                "pathways contribute to young adult independence.",
+        use_container_width=True
+    )
+
+    st.header("Demographic and Geographic Differences")
+
+    st.markdown("""
+    Experiences of independence varied depending on
+    educational, demographic, and geographic categories.
+    Those who had graduated from college or received even
+    higher levels of education felt more financially
+    independent compared to people who were educated at a
+    lower level. About 84.5% of college graduates and
+    people with higher education were completely or mostly
+    financially independent. The corresponding indicator for
+    respondents with a high school education or less was
+    64.4%. There were also differences between emotional
+    dependency on parents in various gender categories;
+    however, small samples sometimes made it necessary
+    to treat these results cautiously. Communication with
+    parents took place among both younger and older
+    respondents. In addition, census showed significant
+    geographic diversity in the living situation of
+    young people. The reasons behind geographic
+    differences could be related to housing, job
+    availability, and other aspects of life. Overall, these
+    results show why it is important to look at the issue
+    of independence in its demographic and geographic
+    context.
+    """)
+
+    st.header("Overall Findings and Practical Implications")
+
+    st.markdown("""
+    Differing analytical methods utilized across
+this entire project identified certain trends associated
+with the level of financial independence. Living situations,
+parental financial support, and employment status were
+consistently informative indicators. Finally, comparison
+of the final results made it possible to establish
+that financial independence of young adults could
+be predicted rather accurately based on the information
+provided by surveys. Accuracy of all six methods
+of classification was equal to 85% or higher when
+measured against 296 observations for testing.
+Two best methods performed at the level of 87.16%.
+Still, the differences between all six methods were
+relatively small. In addition, young adults whose
+financial independence was lower turned out to be
+more difficult to classify accurately. This result
+highlights the necessity of identification of those
+individuals who have more problems related to finances.
+The findings of the research may be useful for families,
+educators, and community as a whole.
+    """)
+
+    st.image(
+        "xgb_final_model_comparison.png",
+        caption="All six predictive approaches achieved "
+                "over 85% accuracy on the same testing dataset."
+    )
+
+    st.header("Limitations and Future Research")
+
+    st.markdown("""
+    However, some limitations should also be taken into account. First of all, 
+    survey answers are subjective reports on certain moment in time. 
+    Financial freedom and family connections may vary over time when people face different educational, 
+    work or life experiences. Survey comparisons included in this project are not weighted and can 
+    be used only for illustrating trends and are not supposed to be national population statistics. 
+    Predictive analysis involved the limited amount of variables and is not able to consider all 
+    possible factors that play role in being independent. Besides, found correlations in the data 
+    do not prove any cause-and-effect relations. Geographical location provided by state-level Census 
+    results gives us an opportunity to compare the data but cannot serve as the explanation of individual 
+    surveys answers. Future studies may involve more details concerning income, cost of living, education debt, etc. 
+    Observing the young adults for a long period will allow us to better understand the development of their 
+    family connections and independence. In conclusion, it is necessary to say that independence and family 
+    connection should go hand-in-hand.
+    """)
 
 
 pages = [
