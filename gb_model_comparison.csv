@@ -1,0 +1,4 @@
+Model,Test Accuracy,Accuracy (%)
+Majority Class Baseline,0.7601351351351351,76.01
+AdaBoost,0.8716216216216216,87.16
+Gradient Boosting,0.8648648648648649,86.49

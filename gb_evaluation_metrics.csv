@@ -1,0 +1,2 @@
+Model,n_estimators,learning_rate,max_depth,initial_validation_accuracy,best_validation_accuracy,test_accuracy,test_log_loss,baseline_accuracy,precision_class_0,recall_class_0,f1_class_0,precision_class_1,recall_class_1,f1_class_1,macro_f1,weighted_f1
+Gradient Boosting,150,0.1,1,0.8523206751054853,0.8776371308016878,0.8648648648648649,0.3162953819691499,0.7601351351351351,0.7719298245614035,0.6197183098591549,0.6875,0.8870292887029289,0.9422222222222222,0.9137931034482759,0.8006465517241379,0.8595133387698044
