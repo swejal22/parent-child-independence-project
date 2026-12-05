@@ -3419,9 +3419,1011 @@ in increasing validation accuracy from 85.23% to 87.76%.
     any conclusions about individual young adults.
     """)
 def xgboost():
-    future_page("XGBoost", "Module 5")
+    st.title("XGBoost Classification")
+
+    st.markdown(
+        "### Understanding Young Adult Financial Independence "
+        "Through XGBoost"
+    )
+
+    st.header("1. Overview")
+
+    st.subheader("What is XGBoost?")
+
+    st.markdown("""
+    Extreme Gradient Boosting, or simply XGBoost, is a supervised machine learning algorithm that 
+    integrates several decision trees to create a powerful predictive model. 
+    As with other Gradient Boosting methods, it creates a tree in sequence, 
+    with each new tree trying to enhance the predictions of the current ensemble of trees.
+
+The XGBoost algorithm makes use of gradients as well as Hessians of the loss function. 
+Moreover, it includes regularization to ensure that the model is not overfitted.
+
+XGBoost can be used for classification as well as regression tasks. 
+It is helpful in detecting predictive patterns from structured data sets.
+    """)
+
+    st.subheader("How Does XGBoost Work?")
+
+    st.markdown("""
+    The algorithm starts with a starting prediction.
+    In each boosting step, the gradient and Hessian 
+    of the loss function are computed. A new decision tree 
+    is generated in order to refine the predictions made so far.
+
+    The contribution of each new tree is controlled by the
+    learning rate.
+    """)
+
+    st.latex(
+        r"F_t(x)=F_{t-1}(x)+\eta f_t(x)"
+    )
+
+    st.markdown("""
+    - $F_t(x)$: Updated ensemble prediction.
+    - $F_{t-1}(x)$: Prediction from the previous iteration.
+    - $f_t(x)$: Newly constructed decision tree.
+    - $\\eta$: Learning rate.
+    """)
+
+    st.image(
+        "xgb_boosting_process.png",
+        caption="Figure 1: XGBoost sequential learning process."
+    )
+
+    st.subheader("XGBoost Objective Function")
+
+    st.markdown("""
+    The XGBoost algorithm uses prediction loss along with a regularizer.
+    The goal is to get predictions right while keeping the
+    tree model simple.
+    """)
+
+    st.latex(
+        r"\mathcal{L}=\sum_{i=1}^{n}"
+        r"l(y_i,\hat{y}_i)+\sum_{k=1}^{K}\Omega(f_k)"
+    )
+
+    st.markdown("""
+    The regularization term for an individual tree, considering
+    the gamma and L2 penalties used in this analysis, is:
+    """)
+
+    st.latex(
+        r"\Omega(f)=\gamma T+"
+        r"\frac{1}{2}\lambda\sum_{j=1}^{T}w_j^2"
+    )
+
+    st.markdown("""
+    - **T:** Number of leaf nodes in the tree.
+    - **Gamma:** Penalizes additional leaf nodes.
+    - **Lambda:** Controls L2 regularization of leaf weights.
+    - **w:** Prediction weight assigned to a leaf.
+    """)
+
+    st.image(
+        "xgb_regularization.png",
+        caption="Figure 2: XGBoost regularized objective function."
+    )
+
+    st.subheader("Important Hyperparameters")
+
+    st.table(pd.DataFrame({
+        "Hyperparameter": [
+            "n_estimators",
+            "learning_rate",
+            "max_depth",
+            "gamma",
+            "reg_lambda",
+            "early_stopping_rounds"
+        ],
+        "Description": [
+            "Number of boosting trees",
+            "Contribution of each new tree",
+            "Maximum depth of each tree",
+            "Minimum loss reduction required for a split",
+            "L2 regularization of leaf weights",
+            "Stops training after consecutive rounds without improvement"
+        ]
+    }))
+
+    st.subheader("XGBoost and Gradient Boosting")
+
+    st.table(pd.DataFrame({
+        "Characteristic": [
+            "Learning process",
+            "Loss optimization",
+            "Complexity control",
+            "Implementation"
+        ],
+        "Gradient Boosting": [
+            "Sequential trees",
+            "First-order gradients",
+            "Learning rate and tree constraints",
+            "Traditional boosting"
+        ],
+        "XGBoost": [
+            "Sequential trees",
+            "Gradients and Hessians",
+            "Explicit regularization and tree constraints",
+            "Optimized boosting"
+        ]
+    }))
+
+    st.subheader("Application to Financial Independence")
+
+    st.markdown("""
+    In this study, the XGBoost model is utilized to predict the
+    degree to which young adults exhibit higher or lower
+    financial independence, based on parental financial
+    support, living situations, parental support, satisfaction
+    with communication, job status, and age.
+
+    This study analyzes the predictive power, important
+    features, and comparative aspects of XGBoost compared
+    to the other supervised machine learning techniques
+    explored in the entire project.
+    """)
+    st.header("2. Data Preparation")
+
+    st.markdown("""
+    The analysis with XGBoost employs survey data on
+    relations between parents and young adults as well
+    as their financial independence in the U.S.
+
+    After the data preprocessing and selection of features,
+    1,478 cases were kept for further analysis. Six
+    categorical predictors were chosen to explore financial
+    independence.
+    """)
+
+    st.subheader("Selected Predictor Variables")
+
+    st.table(pd.DataFrame({
+        "Variable": [
+            "received_financial_help",
+            "lives_with_parents",
+            "parent_involvement_level",
+            "communication_satisfaction",
+            "employment_status",
+            "age_group"
+        ],
+        "Description": [
+            "Financial assistance received from parents",
+            "Current living arrangements",
+            "Level of parental involvement",
+            "Satisfaction with parental communication",
+            "Current employment status",
+            "Age category of the respondent"
+        ]
+    }))
+
+    st.subheader("Binary Target Variable")
+
+    st.markdown("""
+    The original variable of financial independence had
+    five categories. The five categories were collapsed into
+    two categories to facilitate binary classification and
+    make a comparison with other supervised learning
+    algorithms possible.
+    """)
+
+    st.table(pd.DataFrame({
+        "Original Categories": [
+            "Completely independent",
+            "Mostly independent",
+            "Somewhat independent",
+            "A little independent",
+            "Not at all independent"
+        ],
+        "Binary Class": [1, 1, 0, 0, 0],
+        "Interpretation": [
+            "Higher Independence",
+            "Higher Independence",
+            "Lower Independence",
+            "Lower Independence",
+            "Lower Independence"
+        ]
+    }))
+
+    st.subheader("Target Class Distribution")
+
+    col1, col2, col3 = st.columns(3)
+
+    col1.metric("Total Observations", "1,478")
+    col2.metric("Higher Independence (1)", "1,124")
+    col3.metric("Lower Independence (0)", "354")
+
+    st.markdown("""
+    Almost 76.05% of the observations fall into the category of higher independence,
+    while 23.95% fall into the category of lower independence.
+
+    The presence of class imbalance indicates the need for evaluating precision,
+    recall, and F1-score in addition to classification accuracy.
+    """)
+
+    st.subheader("Labeled Dataset")
+
+    xgb_labeled = pd.read_csv("xgb_labeled_data.csv")
+
+    st.dataframe(
+        xgb_labeled.head(),
+        use_container_width=True
+    )
+
+    st.image(
+        "xgb_labeled_sample.png",
+        caption="Sample of the labeled XGBoost dataset."
+    )
+
+    st.markdown(
+        "[View the labeled dataset on GitHub]"
+        "(https://github.com/swejal22/"
+        "parent-child-independence-project/blob/main/"
+        "xgb_labeled_data.csv)"
+    )
+
+    st.subheader("Training, Validation and Testing Sets")
+
+    st.markdown("""
+    The cleansed data was split using stratified
+sampling where the random state is 42. At first, 80%
+of the samples were allocated to the development data
+set and 20% to the independent test data set.
+
+The development data set was further divided into two parts.
+These include the training set which is used to build the
+model and the validation set which is used for hyperparameter
+tuning and early stopping.
+
+The test data set was not used in the hyperparameter tuning.
+    """)
+
+    st.table(pd.DataFrame({
+        "Dataset": [
+            "Training",
+            "Validation",
+            "Testing",
+            "Total"
+        ],
+        "Observations": [945, 237, 296, 1478],
+        "Percentage": [
+            "63.94%",
+            "16.04%",
+            "20.03%",
+            "100%"
+        ]
+    }))
+
+    st.success(
+        "The training, validation and testing datasets "
+        "are disjoint, with zero overlapping observations."
+    )
+
+    st.info(
+        "The 296 testing observations are identical "
+        "to those used in the Gradient Boosting analysis."
+    )
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        st.markdown("**Training Dataset Sample**")
+
+        st.dataframe(
+            pd.read_csv("xgb_training_data.csv").head()
+        )
+
+        st.image("xgb_training_sample.png")
+
+        st.markdown(
+            "[View training dataset on GitHub]"
+            "(https://github.com/swejal22/"
+            "parent-child-independence-project/blob/main/"
+            "xgb_training_data.csv)"
+        )
+
+    with col2:
+        st.markdown("**Testing Dataset Sample**")
+
+        st.dataframe(
+            pd.read_csv("xgb_testing_data.csv").head()
+        )
+
+        st.image("xgb_testing_sample.png")
+
+        st.markdown(
+            "[View testing dataset on GitHub]"
+            "(https://github.com/swejal22/"
+            "parent-child-independence-project/blob/main/"
+            "xgb_testing_data.csv)"
+        )
+
+    st.markdown("**Validation Dataset Sample**")
+
+    st.dataframe(
+        pd.read_csv("xgb_validation_data.csv").head()
+    )
+
+    st.image("xgb_validation_sample.png")
+
+    st.markdown(
+        "[View validation dataset on GitHub]"
+        "(https://github.com/swejal22/"
+        "parent-child-independence-project/blob/main/"
+        "xgb_validation_data.csv)"
+    )
+
+    st.subheader("Categorical Data Conversion")
+
+    st.markdown("""
+    The six predictor variables were categorical.
+    One-hot encoding was performed to transform
+    the categorical variables into 18 binary
+    predictor variables.
+
+    The one-hot encoder was initially trained on 
+    the training data alone and then used to
+    encode the validation and test data sets.
+
+    The encoder that resulted from hyperparameter
+    optimization was trained using the entire
+    development data set and used to encode the
+    independent test data set.
+    This ensured no information from the test 
+    data set leaked into preprocessing or modeling.
+    """)
+
+    st.image(
+        "xgb_before_encoding.png",
+        caption="Categorical predictor variables before encoding."
+    )
+
+    st.image(
+        "xgb_after_encoding.png",
+        caption="Binary predictor features after one-hot encoding."
+    )
+
+    st.table(pd.DataFrame({
+        "Dataset": [
+            "Training",
+            "Validation",
+            "Testing"
+        ],
+        "Before Encoding": [
+            "945 × 6",
+            "237 × 6",
+            "296 × 6"
+        ],
+        "After Encoding": [
+            "945 × 18",
+            "237 × 18",
+            "296 × 18"
+        ]
+    }))
+
+    st.markdown("""
+    **Encoded Datasets**
+
+    - [Encoded training dataset](https://github.com/swejal22/parent-child-independence-project/blob/main/xgb_encoded_training_data.csv)
+    - [Encoded validation dataset](https://github.com/swejal22/parent-child-independence-project/blob/main/xgb_encoded_validation_data.csv)
+    - [Encoded testing dataset](https://github.com/swejal22/parent-child-independence-project/blob/main/xgb_encoded_testing_data.csv)
+    """)
+
+    st.header("3. Python Code and Model Implementation")
+
+    st.markdown("""
+    The XGBoost classifier was developed in Python with the
+    help of the following libraries:
+        XGBoost, Scikit-learn, Pandas, NumPy,
+        Matplotlib, Seaborn.
+
+    The full analysis covers data preparation,
+    encoding categorical variables, model fitting,
+    hyperparameters optimization, early stopping,
+    performance assessment, and comparison with other
+    supervised learning models.
+    """)
+
+    st.markdown(
+        "[View the complete XGBoost Python notebook on GitHub]"
+        "(https://github.com/swejal22/"
+        "parent-child-independence-project/blob/main/"
+        "10_XGBoost_Analysis.ipynb)"
+    )
+
+    st.subheader("Initial XGBoost Model")
+
+    st.code("""
+initial_model = XGBClassifier(
+    objective="binary:logistic",
+    n_estimators=500,
+    learning_rate=0.1,
+    max_depth=3,
+    reg_lambda=1,
+    gamma=0,
+    eval_metric="logloss",
+    early_stopping_rounds=20,
+    random_state=42
+)
+
+initial_model.fit(
+    X_train_encoded,
+    y_train,
+    eval_set=[(X_val_encoded, y_val)],
+    verbose=False
+)
+    """, language="python")
+
+    col1, col2, col3 = st.columns(3)
+
+    col1.metric("Training Accuracy", "85.71%")
+    col2.metric("Validation Accuracy", "84.81%")
+    col3.metric("Optimal Number of Trees", "32")
+
+    st.markdown("""
+    The original model was able to reach a validation accuracy
+of 84.81%. From early stopping, the optimal number of
+boosting rounds was set to 32 trees using the validation log loss.
+
+The original results were used as the benchmark for checking the performance of hyperparameter tuning.
+    """)
+
+    st.subheader("Hyperparameter Tuning")
+
+    st.markdown("""
+    Hyperparameter search was conducted in order to select a
+    set of hyperparameters that would optimize the validation
+    accuracy and control model complexity.
+
+    Four hyperparameters were tuned, resulting in 144 different
+    combinations of values. The number of boosting trees for each
+    configuration was established using early stopping.
+    """)
+
+    st.table(pd.DataFrame({
+        "Hyperparameter": [
+            "Learning Rate",
+            "Maximum Tree Depth",
+            "Lambda",
+            "Gamma",
+            "Maximum Number of Trees",
+            "Early Stopping Rounds"
+        ],
+        "Values Evaluated": [
+            "0.01, 0.05, 0.10, 0.20",
+            "1, 2, 3, 4",
+            "1, 5, 10",
+            "0, 0.1, 0.5",
+            "500",
+            "20"
+        ]
+    }))
+
+    st.metric("Total Hyperparameter Combinations", "144")
+
+    st.markdown("""
+    The candidate models were evaluated based on the validation accuracy. 
+    In case where validation accuracies were the same for two different models, 
+    the models were compared using the validation log loss.
+
+    The independent testing dataset was not used during
+    hyperparameter selection.
+    """)
+
+    st.subheader("Hyperparameter Tuning Results")
+
+    xgb_tuning = pd.read_csv(
+        "xgb_hyperparameter_results.csv"
+    )
+
+    st.dataframe(
+        xgb_tuning.head(10),
+        use_container_width=True
+    )
+
+    st.markdown(
+        "[View all 144 hyperparameter results]"
+        "(https://github.com/swejal22/"
+        "parent-child-independence-project/blob/main/"
+        "xgb_hyperparameter_results.csv)"
+    )
+
+    st.image(
+        "xgb_validation_accuracy.png",
+        caption="Validation accuracy across different "
+                "learning rates and maximum tree depths."
+    )
+
+    st.markdown("""
+    Heatmap shows the best accuracy obtained from each set of parameters such as learning rate and maximum depth of tree.
+
+Simple trees have been shown to give good performance on validation set. The chosen setting has used maximum depth of one, 
+showing that a simple tree was enough for the problem at hand.
+    """)
+
+    st.subheader("Selected Hyperparameters")
+
+    st.table(pd.DataFrame({
+        "Hyperparameter": [
+            "Number of Trees",
+            "Learning Rate",
+            "Maximum Tree Depth",
+            "Lambda",
+            "Gamma"
+        ],
+        "Selected Value": [
+            59,
+            0.2,
+            1,
+            10,
+            0
+        ]
+    }))
+
+    col1, col2, col3 = st.columns(3)
+
+    col1.metric(
+        "Initial Validation Accuracy",
+        "84.81%"
+    )
+
+    col2.metric(
+        "Tuned Validation Accuracy",
+        "86.50%"
+    )
+
+    col3.metric(
+        "Validation Improvement",
+        "1.69 pp"
+    )
+
+    st.success(
+        "Hyperparameter tuning improved validation accuracy "
+        "by 1.69 percentage points."
+    )
+
+    st.subheader("Early Stopping")
+
+    st.markdown("""
+    Early stopping refers to a method that helps to stop
+    overfitting and avoid excessive boosting cycles. During
+    training, the validation log loss of the model is checked
+    after adding each tree.
+
+    In case there is no improvement in validation log loss for
+    20 consecutive boosting cycles, the training stops.
+
+    The optimal iteration is saved instead of choosing the
+    maximum number of trees.
+    """)
+
+    st.image(
+        "xgb_early_stopping.png",
+        caption="Validation log loss and the selected "
+                "number of XGBoost trees."
+    )
+
+    st.markdown("""
+    The graph displays a sharp drop in the validation log loss
+    during the first few boosting steps, followed by
+    smaller gains as more trees are added.
+
+    The chosen model reached its lowest value
+    of the validation log loss after 59 trees.
+    Training was stopped when the early stopping criterion
+    was met, resulting in the construction of 79 trees.
+
+    The chosen model is selected mostly based on
+    the validation accuracy but not on the minimum log loss.
+    """)
+
+    st.subheader("Final XGBoost Model")
+
+    st.code("""
+final_model = XGBClassifier(
+    objective="binary:logistic",
+    n_estimators=59,
+    learning_rate=0.2,
+    max_depth=1,
+    reg_lambda=10,
+    gamma=0,
+    eval_metric="logloss",
+    random_state=42
+)
+
+final_model.fit(X_dev_final, y_dev)
+
+y_test_pred = final_model.predict(X_test_final)
+    """, language="python")
+
+    st.markdown("""
+    Following the tuning of the hyperparameters, the last model for
+    XGBoost classifier was retrained with all 1,182 development
+    data.
+
+    For the number of trees, a value of 59 was chosen based on
+    previous validation results. The last model was evaluated using
+    the 296 testing data.
+    """)
+
+    st.header("4. Results and Evaluation")
+
+    st.markdown("""
+    The final XGBoost classifier was tested with
+    296 observations. The model was evaluated based on
+    its accuracy, log loss, precision, recall, F1 score, 
+    and confusion matrix.
+    """)
+
+    col1, col2, col3 = st.columns(3)
+
+    col1.metric("Test Accuracy", "87.16%")
+    col2.metric("Test Log Loss", "0.3180")
+    col3.metric("Majority Class Baseline", "76.01%")
+
+    st.success(
+        "XGBoost correctly classified 258 out of 296 "
+        "testing observations, exceeding the majority "
+        "class baseline by 11.15 percentage points."
+    )
+
+    st.subheader("Confusion Matrix")
+
+    st.image(
+        "xgb_confusion_matrix.png",
+        caption="XGBoost confusion matrix for the "
+                "independent testing dataset."
+    )
+
+    st.table(pd.DataFrame({
+        "Actual Class": [
+            "Lower Independence",
+            "Higher Independence"
+        ],
+        "Predicted Lower Independence": [
+            46,
+            13
+        ],
+        "Predicted Higher Independence": [
+            25,
+            212
+        ]
+    }))
+
+    st.markdown("""
+    The confusion matrix summarizes the relationship
+    between the actual financial independence categories
+    and the predictions generated by XGBoost.
+
+    - 46 lower-independence observations were correctly classified.
+    - 212 higher-independence observations were correctly classified.
+    - 25 lower-independence observations were incorrectly classified.
+    - 13 higher-independence observations were incorrectly classified.
+
+    Overall, 258 predictions were correct, while 38
+    predictions were incorrect.
+    """)
+
+    st.subheader("Classification Performance")
+
+    st.table(pd.DataFrame({
+        "Class": [
+            "Lower Independence",
+            "Higher Independence",
+            "Macro Average",
+            "Weighted Average"
+        ],
+        "Precision": [
+            0.7797,
+            0.8945,
+            0.8371,
+            0.8670
+        ],
+        "Recall": [
+            0.6479,
+            0.9422,
+            0.7951,
+            0.8716
+        ],
+        "F1-Score": [
+            0.7077,
+            0.9177,
+            0.8127,
+            0.8674
+        ],
+        "Support": [
+            71,
+            225,
+            296,
+            296
+        ]
+    }))
+
+    st.markdown("""
+    The classifier had better accuracy in the case of
+    the financially more independent category, where
+    it recognized about 94.22% of the data samples.
+
+    By contrast, only about 64.79% of the data in the
+    less independent category was correctly recognized.
+
+    This demonstrates one of the issues that are related
+    to class imbalance, whereby, despite having fairly
+    good accuracy, the classifier fails to recognize the
+    less independent younger adults.
+    """)
+
+    st.subheader("XGBoost Feature Importance")
+
+    st.markdown("""
+    The importance of each feature was calculated based on its total gain,
+    which is the total increase in the training objective of the
+    algorithm due to splitting the data by that feature.
+
+    As the original categorical features have been split into 18 binary features,
+    the importance values were aggregated to the six original predictors.
+    """)
+
+    st.image(
+        "xgb_feature_importance.png",
+        caption="Relative feature importance of the six "
+                "original survey variables using total gain."
+    )
+
+    st.table(pd.DataFrame({
+        "Predictor Variable": [
+            "Lives With Parents",
+            "Received Financial Help",
+            "Employment Status",
+            "Age Group",
+            "Communication Satisfaction",
+            "Parent Involvement Level"
+        ],
+        "Relative Importance": [
+            "54.89%",
+            "24.87%",
+            "17.44%",
+            "2.38%",
+            "0.37%",
+            "0.04%"
+        ]
+    }))
+
+    st.markdown("""
+    Lifestyles had the highest percentage of contribution
+    to the feature importance of the model, after
+    parents' financial support and work status.
+
+    All these three variables constituted about 97.20%
+    of the feature importance measured by gains.
+
+    On the other hand, age, communication, and parents'
+    involvement had smaller contributions to the feature
+    importance of this model.
+
+    Nevertheless, low feature importance does not mean
+    that the variable has no value in reality.
+    It reflects the relationship of prediction and not causation
+    on the existing data set.
+    """)
+
+    st.subheader("Comparison of Boosting Feature Importance")
+
+    st.table(pd.DataFrame({
+        "Feature": [
+            "Lives With Parents",
+            "Received Financial Help",
+            "Employment Status",
+            "Age Group",
+            "Communication Satisfaction",
+            "Parent Involvement Level"
+        ],
+        "Gradient Boosting": [
+            "59.15%",
+            "22.32%",
+            "16.62%",
+            "1.47%",
+            "0.37%",
+            "0.07%"
+        ],
+        "XGBoost": [
+            "54.89%",
+            "24.87%",
+            "17.44%",
+            "2.38%",
+            "0.37%",
+            "0.04%"
+        ]
+    }))
+
+    st.markdown("""
+    For both Gradient Boosting and XGBoost, living arrangement, parent financial support, and employment status were the top three predictors.
+
+Even though the exact value of importance is different and
+the way of calculating importance by each algorithm is also different,
+it suggests that these three variables are important.
+    """)
+
+    st.subheader("Evaluation Results and Predictions")
+
+    st.markdown("""
+    - [Complete XGBoost evaluation metrics](https://github.com/swejal22/parent-child-independence-project/blob/main/xgb_evaluation_metrics.csv)
+    - [Individual testing predictions](https://github.com/swejal22/parent-child-independence-project/blob/main/xgb_test_predictions.csv)
+    - [Feature importance results](https://github.com/swejal22/parent-child-independence-project/blob/main/xgb_feature_importance.csv)
+    - [Confusion matrix data](https://github.com/swejal22/parent-child-independence-project/blob/main/xgb_confusion_matrix.csv)
+    """)
+
+    st.header("5. Conclusions")
+
+    st.markdown("""
+    The analysis conducted using the XGBoost model
+    confirmed the efficiency of using regularized
+    ensemble learning for forecasting the financial
+    independence of young adults.
+
+    Having considered 144 different combinations
+    of hyperparameters, we chose the following set:
+    59 trees, learning rate equal to 0.2, max tree depth
+    equal to 1, lambda value equal to 10 and gamma
+    equals 0. Hyperparameters optimization increased
+    validation accuracy from 84.81% to 86.50%.
+    """)
+
+    st.markdown("""
+    The last XGBoost classifier obtained a testing
+    accuracy of 87.16% with 258 of 296 samples being
+    correctly classified. The result was 11.15%
+    better than a baseline.
+
+    Nonetheless, the classifier shows a better prediction
+    power when the level of financial independence is
+    high rather than low. Thus, the accuracy does not
+    reflect the true performance of the classifier.
+    """)
+
+    st.markdown("""
+    In the case of feature importance, the top three predictors
+    are Living arrangements, Parental financial help and Employment.
+
+    The combination of these three variables was responsible for
+    nearly 97.20% of the total gain-based feature importance.
+    These trends were replicated in the conventional Gradient Boosting model as well.
+    """)
+
+    st.markdown("""
+    When compared to Gradient Boosting, XGBoost yielded
+a slight improvement in terms of testing accuracy.
+However, XGBoost and AdaBoost gave the same testing
+accuracy at 87.16%.
+
+This shows that an advanced machine learning
+algorithm does not always yield significantly better
+predictive performance than other algorithms.
+    """)
+
+    st.markdown("""
+    The results should be taken as predictive correlations rather than cause-and-effect relationships.
+    The survey answers do not necessarily take into account all social, economic,
+    cultural, and individual factors related to financial independence.
+
+    Future studies could include additional predictors, observations, and validation from outside
+    to assess whether these results hold true for other subjects.
+    """)
 
 
+    st.header("6. Final Comparison of Supervised Learning Models")
+
+    st.markdown("""
+    In order to maintain consistency among the comparison, the six
+supervised algorithms were tested against the same binary
+financial independence dependent variable, the six original
+predictors, and 296 independent test data points.
+
+The original Naive Bayes analysis and Decision Tree Analysis
+utilized five financial independence categories. These models were
+rebuilt with the binary dependent variable for comparison purposes.
+
+    Hyperparameter tuning was done using the
+    validation set. All the final models were built
+    using the entire set of 1,182 development samples.
+    """)
+
+    st.subheader("Final Model Performance")
+
+    comparison = pd.read_csv(
+        "xgb_final_model_comparison.csv"
+    )
+
+    comparison_display = comparison[[
+        "Model",
+        "Validation Accuracy",
+        "Test Accuracy",
+        "Macro F1",
+        "Correct Predictions",
+        "Test Observations"
+    ]].copy()
+
+    comparison_display["Validation Accuracy"] = (
+        comparison_display["Validation Accuracy"]
+        .map(lambda x: f"{x:.2%}")
+    )
+
+    comparison_display["Test Accuracy"] = (
+        comparison_display["Test Accuracy"]
+        .map(lambda x: f"{x:.2%}")
+    )
+
+    comparison_display["Macro F1"] = (
+        comparison_display["Macro F1"].round(4)
+    )
+
+    st.dataframe(
+        comparison_display,
+        use_container_width=True,
+        hide_index=True
+    )
+
+    st.image(
+        "xgb_final_model_comparison.png",
+        caption="Final comparison of six supervised "
+                "classification algorithms evaluated "
+                "on the same testing observations."
+    )
+
+    col1, col2, col3 = st.columns(3)
+
+    col1.metric("Highest Test Accuracy", "87.16%")
+    col2.metric("Majority Class Baseline", "76.01%")
+    col3.metric("Improvement Over Baseline", "11.15 pp")
+
+    st.success(
+        "XGBoost and AdaBoost jointly achieved the "
+        "highest testing accuracy of 87.16%."
+    )
+
+    st.subheader("Comparison and Interpretation")
+
+    st.markdown("""
+    XGBoost and AdaBoost had the best performance,
+    correctly predicting 258 cases from 296 samples. The
+    other two models also had a macro-F1 score of
+    approximately 0.8127.
+
+    Next in line were Gradient Boosting and Naïve Bayes
+    which had an accuracy rate of 86.49%. Logistic
+    regression and decision tree had 86.15% and 85.14%
+    accuracy rate respectively.
+
+    The top two models outperformed the next best
+    performing classifiers by about 0.68 percentage points.
+
+    The difference between the best and the worst
+    performing classifiers was 2.03 percentage points.
+    All six supervised learning algorithms performed better
+    than the majority class baseline.
+
+    This suggests that fairly simple
+    classification models can stay on par with
+    more sophisticated ensemble models. Adding
+    more complexity does not always mean better
+    prediction performance for a machine learning
+    model.
+
+    These differences are simply descriptive
+    outcomes obtained from one test data set.
+    More evidence would be required to show that
+    these differences in performance hold true
+    elsewhere.
+    """)
+
+    st.markdown("""
+    **Complete Comparison Results**
+
+    - [Final supervised model comparison dataset](https://github.com/swejal22/parent-child-independence-project/blob/main/xgb_final_model_comparison.csv)
+    - [Individual predictions from all six models](https://github.com/swejal22/parent-child-independence-project/blob/main/xgb_all_model_predictions.csv)
+    - [Complete Python implementation](https://github.com/swejal22/parent-child-independence-project/blob/main/10_XGBoost_Analysis.ipynb)
+    """)
 def conclusions():
     st.title("Conclusions")
     st.markdown(
