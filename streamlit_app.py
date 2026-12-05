@@ -2852,9 +2852,572 @@ from sklearn.preprocessing import OneHotEncoder""",
     and living conditions for understanding.
     """)
 def gradient_boosting():
-    future_page("GradientBoosting", "Module 5")
+    st.title("Gradient Boosting Classification")
+
+    st.markdown(
+        "### Understanding Young Adult Financial Independence"
+        " Through Gradient Boosting"
+    )
+
+    st.header("1. Overview")
+
+    st.subheader("What is Gradient Boosting?")
+
+    st.markdown("""
+    Gradient Boosting is a machine learning algorithm 
+      that utilizes several decision trees to come up
+      with a better prediction. Unlike in the case of 
+      constructing several decision trees separately,
+      in Gradient Boosting, trees are built one after
+      another. Each subsequent tree tries to minimize
+      the mistakes committed by the previous models.
+      The output is generated through the cumulative 
+      efforts of these trees.
+    """)
+
+    st.subheader("How Gradient Boosting Works")
+
+    st.latex(r"F_m(x)=F_{m-1}(x)+\eta h_m(x)")
+
+    st.markdown("""
+    - **Fₘ(x):** Updated model prediction.
+    - **Fₘ₋₁(x):** Previous model prediction.
+    - **hₘ(x):** Newly added decision tree.
+    - **η:** Learning rate.
+    """)
+
+    st.markdown("""
+    This method starts out with a simple base prediction.
+    More trees are then generated successively one by one.
+    Each tree is used to make a correction
+    to the current prediction, which is governed by
+    the learning rate.
+    """)
+
+    st.image(
+        "gb_sequential_trees.png",
+        caption="Figure 1: Sequential construction of a Gradient Boosting model."
+    )
+
+    st.subheader("Negative Gradient and Loss Minimization")
+
+    st.latex(
+        r"r_{im}=-\left[\frac{\partial L(y_i,F(x_i))}"
+        r"{\partial F(x_i)}\right]_{F=F_{m-1}}"
+    )
+
+    st.markdown("""
+    The negative gradient shows where the current prediction
+        needs to be headed to minimize the loss function.
+        Each subsequent tree is trained on an approximation
+        of these negative gradients. In the case of
+        squared error loss, the negative gradients are the
+        residuals, which are the differences between the
+        true and predicted values.
+
+    In classification, the loss is defined as the
+    logarithmic loss which measures the goodness of the
+    prediction of probabilities. This loss is minimized
+    in subsequent tree iterations.
+    """)
+
+    st.image(
+        "gb_negative_gradient.png",
+        caption="Figure 2: Negative-gradient correction process."
+    )
+
+    st.subheader("Learning Rate and Overfitting")
+
+    st.markdown("""
+    Learning rate is the factor that decides the influence of each new tree
+    on the overall model. The smaller the learning rate, the more trees we need.
+
+    Having a lot of trees in the model makes the algorithm
+    learn noise and particularities of the training set.
+    It is called overfitting and leads to poor results
+    on unseen data. This is why validation data is
+    used to find proper parameters for the model.
+    """)
+
+    st.subheader("Gradient Boosting vs. AdaBoost")
+
+    st.table({
+        "Characteristic": [
+            "Learning approach",
+            "Error correction",
+            "Model construction",
+            "Complexity control"
+        ],
+        "AdaBoost": [
+            "Observation reweighting",
+            "Emphasizes misclassified observations",
+            "Sequential",
+            "Learning rate and number of estimators"
+        ],
+        "Gradient Boosting": [
+            "Loss minimization",
+            "Fits negative gradients",
+            "Sequential",
+            "Learning rate, tree depth and number of estimators"
+        ]
+    })
+
+    st.subheader("Application to Financial Independence")
+
+    st.markdown("""
+    Gradient Boosting is used for studying financial independence in young adults in the USA. 
+    Variables like living situation, employment, financial support from parents, age, communication satisfaction, 
+    and parental involvement are considered as indicators of being either financially independent or not.
+    """)
+
+    st.header("2. Data Preparation")
+
+    st.markdown("""
+    The cleaned data set contains 1,478 survey
+    responses. Six independent variables were used to
+    explore the concept of financial independence among
+    the young.
+
+    Financial independence was encoded as a binary
+    target variable for consistency with the other two
+    models.
+    """)
+
+    st.subheader("Selected Variables")
+
+    st.table({
+        "Variable": [
+            "received_financial_help",
+            "lives_with_parents",
+            "parent_involvement_level",
+            "communication_satisfaction",
+            "employment_status",
+            "age_group"
+        ],
+        "Description": [
+            "Financial assistance received from parents",
+            "Current living arrangements",
+            "Level of parental involvement",
+            "Satisfaction with parental communication",
+            "Employment situation",
+            "Age category of the respondent"
+        ]
+    })
+
+    st.subheader("Target Variable")
+
+    st.table({
+        "Class": [0, 1],
+        "Financial Independence": [
+            "Lower Independence",
+            "Higher Independence"
+        ],
+        "Original Categories": [
+            "Somewhat, a little, or not at all independent",
+            "Completely or mostly independent"
+        ],
+        "Observations": [354, 1124]
+    })
+
+    st.subheader("Labeled Dataset")
+
+    gb_repo = (
+        "https://github.com/swejal22/"
+        "parent-child-independence-project/blob/main/"
+    )
+
+    st.dataframe(pd.read_csv("gb_labeled_data.csv").head())
+
+    st.image(
+        "gb_labeled_sample.png",
+        caption="Sample of the labeled Gradient Boosting dataset."
+    )
+
+    st.markdown(
+        f"[View the labeled dataset on GitHub]({gb_repo}gb_labeled_data.csv)"
+    )
+
+    st.subheader("Training, Validation and Testing Sets")
+
+    st.markdown("""
+    The data set was first split into 80% for development
+    and 20% for testing using stratified sampling with random state 42.
+    
+    Training and validation datasets were derived from the development set. 
+    The process of stratification ensured that there would be equal representation 
+    of classes among various subsets.
+    """)
+
+    col1, col2, col3 = st.columns(3)
+
+    col1.metric("Training Set", "945")
+    col2.metric("Validation Set", "237")
+    col3.metric("Testing Set", "296")
+
+    st.markdown("""
+    Models were built using the training dataset,
+    whereas hyperparameter tuning was carried out using the validation dataset.
+    Once the best values of hyperparameters were selected,
+    the model was trained using all 1,182 samples from the development set.
+
+    The testing subset did not participate in the process of hyperparameters’ tuning and model training. 
+    The fact that all three initial subsets do not intersect makes sure that no observation is in more than one subset..
+    """)
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        st.markdown("**Training Dataset**")
+
+        st.image(
+            "gb_training_sample.png",
+            caption="Training dataset sample."
+        )
+
+        st.markdown(
+            f"[View training dataset]({gb_repo}gb_training_data.csv)"
+        )
+
+    with col2:
+        st.markdown("**Testing Dataset**")
+
+        st.image(
+            "gb_testing_sample.png",
+            caption="Testing dataset sample."
+        )
+
+        st.markdown(
+            f"[View testing dataset]({gb_repo}gb_testing_data.csv)"
+        )
+
+    st.markdown("**Validation Dataset**")
+
+    st.image(
+        "gb_validation_sample.png",
+        caption="Validation dataset sample."
+    )
+
+    st.markdown(
+        f"[View validation dataset]({gb_repo}gb_validation_data.csv)"
+    )
+
+    st.subheader("Categorical Variable Encoding")
+
+    st.markdown("""
+    Despite being numerically coded in the survey,
+    the chosen variables represent categories
+    and not continuous variables.
+    
+    One hot encoding technique was used to transform the six
+    categorical variables into 18 binary input variables.
+    Each variable represents either the presence or absence
+    of a specific category.
+
+    The encoder was fitted on the training set and used on the validation and test set. 
+    In the case of the final model, the encoder was fitted on the full development set and not the test set.
+    This avoids information leak while preparing the data.
+    """)
+
+    st.image(
+        "gb_after_encoding.png",
+        caption="Selected features after one-hot encoding."
+    )
+
+    st.markdown(
+        f"[View encoded training dataset]({gb_repo}gb_encoded_training_data.csv)"
+    )
+
+    st.markdown(
+        f"[View encoded testing dataset]({gb_repo}gb_encoded_testing_data.csv)"
+    )
 
 
+    st.header("3. Code")
+
+    st.markdown("""
+    The Gradient Boosting classifier is developed
+    using the programming language Python in the
+    scikit-learn library.
+    
+    For data preparation, the library Pandas is 
+    used, whereas the libraries Matplotlib and
+    Seaborn are used for data visualization. 
+    The entire code is contained in the notebook.
+    """)
+
+    st.markdown(
+        f"[View Complete Gradient Boosting Python Notebook]({gb_repo}09_Gradient_Boosting_Analysis.ipynb)"
+    )
+
+    st.subheader("Selected Model Configuration")
+
+    st.code("""
+from sklearn.ensemble import GradientBoostingClassifier
+
+model = GradientBoostingClassifier(
+    n_estimators=150,
+    learning_rate=0.1,
+    max_depth=1,
+    random_state=42
+)
+    """, language="python")
+
+    st.header("4. Results")
+
+    st.subheader("Initial Model Performance")
+
+    col1, col2 = st.columns(2)
+
+    col1.metric("Training Accuracy", "87.41%")
+    col2.metric("Validation Accuracy", "85.23%")
+
+    st.markdown("""
+    The first Gradient Boosting model used
+      100 trees, a learning rate of 0.1, and
+      a maximum depth of 3 for each tree.
+
+      However, hyperparameter optimization was done
+      to find a combination with better results
+      on the validation set.
+    """)
+
+    st.subheader("Hyperparameter Tuning")
+
+    st.markdown("""
+    A total of 80 parameter settings were
+    tested by means of the independent validation set.
+    Three parameters were considered: number of trees,
+    learning rate and maximum tree depth.
+    """)
+
+    st.table({
+        "Hyperparameter": [
+            "Number of Trees",
+            "Learning Rate",
+            "Maximum Tree Depth"
+        ],
+        "Values Tested": [
+            "25, 50, 100, 150, 200",
+            "0.01, 0.05, 0.10, 0.20",
+            "1, 2, 3, 4"
+        ],
+        "Selected Value": [
+            "150",
+            "0.10",
+            "1"
+        ]
+    })
+
+    st.markdown("**Top 10 Hyperparameter Combinations**")
+
+    st.dataframe(
+        pd.read_csv("gb_hyperparameter_results.csv").head(10)
+    )
+
+    st.markdown(
+        f"[View all hyperparameter tuning results]({gb_repo}gb_hyperparameter_results.csv)"
+    )
+
+    col1, col2, col3 = st.columns(3)
+
+    col1.metric("Initial Validation Accuracy", "85.23%")
+    col2.metric("Best Validation Accuracy", "87.76%")
+    col3.metric("Improvement", "2.53 percentage points")
+
+    st.markdown("""
+    The best setup involved 150 trees,
+    a learning rate of 0.1 and max tree depth of 1.
+
+    The experiment shows that the increase in complexity of
+    the model does not always lead to improved predictions.
+    Here, a setup with simple decision trees proved more efficient
+    than the initial one.
+    """)
+
+    st.subheader("Training and Validation Error")
+
+    st.image(
+        "gb_validation_error.png",
+        caption="Training and validation classification error as trees are added."
+    )
+
+    st.markdown("""
+    However, the validation error dropped considerably
+    during the early boosting iterations. With 150
+    trees, the validation error came down to about
+    12.24%.
+
+    On adding more trees to make it 200, there was
+    a small increase in validation error to 12.66%.
+    This shows that the addition of more trees does
+    not necessarily lead to better performance.
+
+    The final number of trees was chosen based on
+    validation results, not on test results.
+    """)
+
+    st.subheader("Final Model Performance")
+
+    col1, col2, col3 = st.columns(3)
+
+    col1.metric("Testing Accuracy", "86.49%")
+    col2.metric("Correct Predictions", "256 / 296")
+    col3.metric("Test Log Loss", "0.3163")
+
+    st.markdown("""
+    Following the selection of the hyperparameters, the
+    final model was fitted using the entire 1,182
+    development observations and then tested using
+    a different testing dataset of 296 observations.
+    """)
+
+    st.subheader("Confusion Matrix")
+
+    st.image(
+        "gb_confusion_matrix.png",
+        caption="Gradient Boosting confusion matrix on the held-out testing dataset."
+    )
+
+    st.table({
+        "Actual Class": [
+            "Lower Independence",
+            "Higher Independence"
+        ],
+        "Predicted Lower Independence": [44, 13],
+        "Predicted Higher Independence": [27, 212]
+    })
+
+    st.markdown("""
+    The confusion matrix reveals that 44 young adults
+     with low financial independence and 212 young
+     adults with high financial independence have
+     been classified properly.
+
+     The total number of misclassifications is 40.
+     The classifier works better with the high
+     independence class which is more common too.
+    """)
+
+    st.subheader("Classification Performance by Class")
+
+    st.table({
+        "Class": [
+            "Lower Independence",
+            "Higher Independence"
+        ],
+        "Precision": [0.77, 0.89],
+        "Recall": [0.62, 0.94],
+        "F1-Score": [0.69, 0.91],
+        "Support": [71, 225]
+    })
+
+    st.markdown("""
+    The more independent group attained a recall of
+    about 94%, while the less independent group got
+    a recall of about 62%.
+
+    While the accuracy rate was high, the disparity
+    in the recall shows that the model found it
+    challenging to detect young adults with low financial
+    independence.
+    """)
+
+    st.subheader("Comparison with AdaBoost")
+
+    st.image(
+        "gb_model_comparison.png",
+        caption="Testing accuracy comparison on the same held-out dataset."
+    )
+
+    st.table({
+        "Model": [
+            "Majority Class Baseline",
+            "AdaBoost",
+            "Gradient Boosting"
+        ],
+        "Testing Accuracy": [
+            "76.01%",
+            "87.16%",
+            "86.49%"
+        ]
+    })
+
+    st.markdown("""
+    The accuracy of AdaBoost was higher than that of Gradient Boosting, being higher by
+    about 0.68 percentage points.
+
+    Both classifiers performed better than the benchmark. The performance improvement of Gradient Boosting over the
+    benchmark was approximately 10.47 percentage points.
+    These results were obtained on the same binary target variable and on the same 296 test cases.
+    """)
+
+    st.subheader("Feature Importance")
+
+    st.image(
+        "gb_feature_importance.png",
+        caption="Aggregated relative importance of the six original survey variables."
+    )
+
+    st.markdown("""
+    Contributions from living situation had the greatest contribution to the 
+gradient boosting results, contributing to
+about 59.15% of relative feature importance.
+
+Parental financial help and job status
+came second with about 22.32% and 16.62%,
+respectively.
+
+Age, communication satisfaction and parental 
+involvement had the least contribution.
+These contributions do not determine causality.
+    """)
+
+    st.markdown(
+        f"[View complete evaluation metrics]({gb_repo}gb_evaluation_metrics.csv)"
+    )
+
+    st.header("5. Conclusions")
+
+    st.markdown("""
+    The Gradient Boosting classifier results show that
+financial independence for young adults can be
+predicted based on the data related to family relations,
+housing conditions, employment and demographics
+of the individuals.
+
+The resulting classifier showed a testing accuracy
+of 86.49% by correctly predicting 256 out of 296
+observations. Tuning of the hyperparameters resulted
+in increasing validation accuracy from 85.23% to 87.76%.
+
+    Living arrangement was found to be the most
+    significant predictor of financial independence,
+    followed by financial help from parents and employment
+    status. These results indicate that living and economic
+    situation is an informative factor in terms of
+    financial independence of youth.
+
+    The role of parental involvement and communication
+    satisfaction was found to be relatively insignificant.
+    But it should not be considered that emotions and
+    family relations are not important factors in terms
+    of other areas of independence.
+
+    Even though AdaBoost had higher testing accuracy,
+    both methods showed that the idea of ensemble
+    learning is beneficial. As for Gradient Boosting,
+    it performed better at predicting young adults
+    with financial independence compared to those
+    without it.
+
+    These results can be considered merely as links
+    and not as causes. Financial independence is
+    a complicated process that depends on personal,
+    family, societal and economic factors. This model
+    gives valuable information about the respondents
+    but cannot be considered as the basis for making
+    any conclusions about individual young adults.
+    """)
 def xgboost():
     future_page("XGBoost", "Module 5")
 
