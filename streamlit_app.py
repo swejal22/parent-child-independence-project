@@ -1330,7 +1330,7 @@ def data_prep_eda():
     sample. The Census results further demonstrate that young-adult living
     arrangements are not geographically uniform. These patterns provide a
     foundation for the clustering, principal component analysis, classification,
-    regression, and neural-network sections that will be added in later modules.
+regression, and ensemble learning analyses presented throughout this project.
     """)
 
 
@@ -1491,7 +1491,7 @@ def naive_bayes():
     st.markdown("""
     The next variant of the Naïve Bayes algorithm is Bernoulli Naïve Bayes, which utilizes binary features that are typically 
     denoted by 0 and 1. It does not consider the frequency of the occurrence of something but the presence or absence of a 
-    specific feature. For instance, if we conduct a survey among youth regarding the receipt of help from parents, one variable 
+        specific feature. For instance, in a survey of young adults regarding financial support from parents, one variable 
     may be whether the person receives such help or not, either yes or no (1 or 0). Bernoulli Naïve Bayes can then make use of 
     this information for classification purposes.
     """)
@@ -1567,14 +1567,17 @@ def naive_bayes():
     """)
 
     st.caption("Figure 2: Comparison of Multinomial and Bernoulli feature representations.")
-    st.subheader("Application to Our Research")
+    st.subheader("Application to the Research Topic")
     st.markdown("""
-   Here, one might choose to employ Naïve Bayes in the investigation of patterns related to independence in young adults in America. 
-   Features like financial help, housing situation, interaction with parents, and parent involvement would prove to be helpful in
-   classification. If there is an appropriate independence-related feature in the data set, it is possible to train the model to 
-   classify it into categories depending on certain chosen input features. In this way, it would be possible to learn about the 
-   combinations of features that lead to particular results. Finally, the performance of the model could be analyzed through the 
-   use of a separate test data set, a confusion matrix, and accuracy.
+    Multinomial Naïve Bayes classifier has been used to analyze financial
+    independence of the young population in America. The predictors chosen for
+    the analysis included six variables: parental financial support,
+    living arrangement, parental participation, communication
+    satisfaction, employment status, and age group.
+
+    It was tested by analyzing financial independence on the basis of selected
+    features. Performance of the model was assessed through testing data set,
+    confusion matrix, and classification accuracy.
     """)
 
 
@@ -1709,11 +1712,13 @@ def naive_bayes():
     # -----------------------------------------------------
     st.header("5. Conclusions")
     st.markdown("""
-    From the results of the Multinomial Naïve Bayes analysis, we get the first insights into the possibility of predicting 
-    financial independence categories based on various factors. With the help of the data on parental financial aid, living conditions,
-    parental participation, communication satisfaction, employment, and age group, we managed to obtain the following result in 
-    terms of the overall accuracy – 59.12%.
-
+    The Multinomial Naïve Bayes algorithm gave preliminary indications
+   on how to predict financial independence for young adults.
+   The original multiclass model using variables such as parental
+   financial aid, accommodation type, parental participation,
+   satisfaction with communication, employment, and age group yielded
+   an overall test accuracy rate of 59.12%.
+   
     From the confusion matrix, it can be observed that the classifier performs relatively well when predicting the category with the 
     highest probability in the sample. However, the results are poorer when predicting other categories due to class imbalance. 
     It is thus possible to conclude that the selected variables do not fully describe the factors responsible for the financial 
@@ -1793,19 +1798,27 @@ def decision_trees():
     st.metric("Information Gain", "0.1245 bits")
 
     st.markdown("""
-    Let us imagine a sample consisting of ten observations where five belong to classes A and B respectively. The Gini 
-    impurity and entropy for the parent node will be 0.5000 and 1.0000 bits correspondingly. Imagine that we split our 
-    sample into two parts: in the first part, there will be three observations of Class A and one observation of Class B; 
-    in the second part, there will be two observations of Class A and four observations of Class B. As a result of splitting, 
-    the weighted Gini impurity equals 0.4167, which is the decrease by 0.0833. Entropy also will be reduced up to 0.8755 bits, 
-    resulting in information gain of 0.1245 bits.
+        Consider a sample having ten observations; five belonging
+        to Class A and five to Class B. The Gini impurity and
+        entropy of the parent node are 0.5000 and 1.0000 bits,
+        respectively.
+
+        Now, let us divide the sample into two partitions. The
+        first partition consists of three observations from Class
+        A and one from Class B. The other partition consists of
+        two observations from Class A and four from Class B.
+
+        Following the split, the weighted Gini impurity comes down
+        to 0.4167, indicating a reduction of 0.0833. The weighted
+        entropy reduces to 0.8755 bits, indicating an information
+        gain of 0.1245 bits.
     """)
 
     st.subheader("Why Can Different Trees Be Created?")
     st.markdown("""
     There can be multiple Decision Trees built using one particular dataset as there is more than one way to split observations 
-    according to their features. The criteria that we use for splitting, such as the maximal depth of the tree, the available features, 
-    or the minimal number of observations necessary to perform a split, will give us various Decision Trees. Using different thresholds 
+    according to their features. Different splitting criteria, maximum tree depth, available features,
+    and minimum sample requirements can produce different Decision Trees. Using different thresholds
     for numerical features will also give different Decision Tree results. If there are no constraints set, trees will become more and 
     more complex and will start to memorize the training data patterns, which will lead to overfitting. Constraining tree depth and 
     complexity is important for achieving this balance.
@@ -2052,9 +2065,9 @@ def regression():
     st.latex(r"P(Y=1|X)=\frac{1}{1+e^{-z}}")
 
     st.markdown("""
-    By using a threshold for classification as 0.5, we assign all the 
-    probabilities greater than or equal to 0.5 to class 1 and all those 
-    less than 0.5 to class 0.
+        Using a classification threshold of 0.5, probabilities greater
+    than or equal to 0.5 are assigned to class 1, while probabilities
+    below 0.5 are assigned to class 0.
 
     Logistic regression is a useful tool that can be applied
     for predicting the financial independence of young people by
