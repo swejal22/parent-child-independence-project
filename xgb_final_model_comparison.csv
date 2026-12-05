@@ -1,0 +1,7 @@
+Model,Validation Accuracy,Test Accuracy,Macro F1,Correct Predictions,Test Observations,Best Parameters,Accuracy (%)
+XGBoost,0.8649789029535865,0.8716216216216216,0.8127206127206128,258,296,"{'n_estimators': 59, 'learning_rate': 0.2, 'max_depth': 1, 'reg_lambda': 10, 'gamma': 0}",87.16
+AdaBoost,0.8649789029535865,0.8716216216216216,0.8127206127206128,258,296,"{'learning_rate': 0.5, 'n_estimators': 200}",87.16
+Gradient Boosting,0.8776371308016878,0.8648648648648649,0.8006465517241379,256,296,"{'learning_rate': 0.1, 'max_depth': 1, 'n_estimators': 150}",86.49
+Naive Bayes,0.8438818565400844,0.8648648648648649,0.8110196003319926,256,296,{'alpha': 0.01},86.49
+Logistic Regression,0.869198312236287,0.8614864864864865,0.794496655659978,255,296,{'C': 0.1},86.15
+Decision Tree,0.8607594936708861,0.8513513513513513,0.8035595776772247,252,296,"{'criterion': 'gini', 'max_depth': 3, 'min_samples_leaf': 1}",85.14
